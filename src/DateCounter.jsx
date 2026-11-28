@@ -1,73 +1,73 @@
-import { useReducer } from 'react'
+import { useReducer } from "react";
 
 const useCounter = () => {
   const initialState = {
     count: 0,
-    step: 1
-  }
+    step: 1,
+  };
 
   const reducer = (state, action) => {
     switch (action.type) {
-      case 'inc': {
+      case "inc": {
         return {
           ...state,
-          count: state.count + state.step
-        }
+          count: state.count + state.step,
+        };
       }
-      case 'dec': {
+      case "dec": {
         return {
           ...state,
-          count: state.count - state.step
-        }
+          count: state.count - state.step,
+        };
       }
-      case 'setCount': {
+      case "setCount": {
         return {
           ...state,
-          count: action.payload
-        }
+          count: action.payload,
+        };
       }
-      case 'step': {
+      case "step": {
         return {
           ...state,
-          step: action.payload
-        }
+          step: action.payload,
+        };
       }
-      case 'reset': {
-        return initialState
+      case "reset": {
+        return initialState;
       }
       default: {
-        return state
+        return state;
       }
     }
-  }
+  };
 
-  const [state, dispatch] = useReducer(reducer, initialState)
+  const [state, dispatch] = useReducer(reducer, initialState);
 
   const dec = function () {
-    dispatch({ type: 'dec' })
-  }
+    dispatch({ type: "dec" });
+  };
   const inc = function () {
-    dispatch({ type: 'inc' })
-  }
+    dispatch({ type: "inc" });
+  };
   const defineCount = function (e) {
-    dispatch({ type: 'setCount', payload: Number(e.target.value) })
-  }
+    dispatch({ type: "setCount", payload: Number(e.target.value) });
+  };
   const defineStep = function (e) {
-    dispatch({ type: 'step', payload: Number(e.target.value) })
-  }
+    dispatch({ type: "step", payload: Number(e.target.value) });
+  };
   const reset = function () {
-    dispatch({ type: 'reset' })
-  }
+    dispatch({ type: "reset" });
+  };
 
-  return { dec, inc, defineCount, defineStep, reset, counter: state }
-}
+  return { dec, inc, defineCount, defineStep, reset, counter: state };
+};
 
-function DateCounter () {
-  const { counter, dec, inc, defineCount, defineStep, reset } = useCounter()
+function DateCounter() {
+  const { counter, dec, inc, defineCount, defineStep, reset } = useCounter();
 
   // This mutates the date object.
-  const date = new Date('june 21 2027')
-  date.setDate(date.getDate() + counter.count)
+  const date = new Date("june 21 2027");
+  date.setDate(date.getDate() + counter.count);
 
   return (
     <div className="counter">
@@ -94,6 +94,6 @@ function DateCounter () {
         <button onClick={reset}>Reset</button>
       </div>
     </div>
-  )
+  );
 }
-export default DateCounter
+export default DateCounter;
