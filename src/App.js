@@ -2,6 +2,10 @@ import { useEffect, useReducer } from "react";
 import Header from "./Header";
 import styles from "./index.css";
 import Main from "./Main";
+import Loader from "./Loader";
+import Error from "./Error";
+
+import { type } from "@testing-library/user-event/dist/type";
 const initialState = {
   questions: [],
   status: "Loading",
@@ -12,6 +16,12 @@ function reducer(state, action) {
       return {
         ...state,
         questions: action.payLoad,
+        status: "ready",
+      };
+    case "dataFailed":
+      return {
+        ...state,
+        status: "error",
       };
     default:
       return;
@@ -19,19 +29,25 @@ function reducer(state, action) {
   }
 }
 export default function App() {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [{ status, questions }, dispatch] = useReducer(reducer, initialState);
 
   useEffect(function () {
     fetch("http://localhost:8000/questions")
       .then((res) => res.json())
       .then((data) => dispatch({ type: "dataReceived", payLoad: data }))
-      .catch((err) => console.log("error"));
+      .catch((err) =>
+        dispatch({
+          type: "dataFailed",
+        }),
+      );
   }, []);
   return (
     <div className="app">
       <Header />
       <Main>
-        <p>15+1</p>
+        {status === "Loading" && <Loader />}
+        {status === "error" && <Error />}
+        {status === "ready" && <Loader />}
       </Main>
     </div>
   );
