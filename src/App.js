@@ -4,8 +4,8 @@ import styles from "./index.css";
 import Main from "./Main";
 import Loader from "./Loader";
 import Error from "./Error";
+import StartScreen from "./StartScreen";
 
-import { type } from "@testing-library/user-event/dist/type";
 const initialState = {
   questions: [],
   status: "Loading",
@@ -24,13 +24,12 @@ function reducer(state, action) {
         status: "error",
       };
     default:
-      return;
       throw new Error("Unknown");
   }
 }
 export default function App() {
   const [{ status, questions }, dispatch] = useReducer(reducer, initialState);
-
+  const numQuestions = questions.length;
   useEffect(function () {
     fetch("http://localhost:8000/questions")
       .then((res) => res.json())
@@ -47,7 +46,7 @@ export default function App() {
       <Main>
         {status === "Loading" && <Loader />}
         {status === "error" && <Error />}
-        {status === "ready" && <Loader />}
+        {status === "ready" && <StartScreen numQuestions={numQuestions} />}
       </Main>
     </div>
   );
